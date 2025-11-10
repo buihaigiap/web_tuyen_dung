@@ -1,0 +1,12 @@
+# Protect uploads directory
+# Only allow access from application
+Order Deny,Allow
+Deny from all
+Allow from 127.0.0.1
+Allow from localhost
+
+# Allow access to CV files through PHP script
+<FilesMatch "\.(pdf|doc|docx)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
